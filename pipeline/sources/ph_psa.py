@@ -50,7 +50,8 @@ class PhPsa(Source):
         title="PSA OpenSTAT: census 2024, poverty, provincial product accounts, farm output, vehicles, airports",
         publisher="Philippine Statistics Authority (PSA)",
         homepage="https://openstat.psa.gov.ph/",
-        license="PSA OpenSTAT terms of use: free reuse with attribution to the Philippine Statistics Authority",
+        license="Creative Commons Attribution 4.0 (CC BY 4.0), under the PSA OpenSTAT terms of use (https://openstat.psa.gov.ph/Terms)."
+        " Source: Philippine Statistics Authority. Changes: tables joined to the map's areas and turned into rates per area.",
         description="Official statistics read from the PSA OpenSTAT database: the 2024 Census of Population (people, "
         "land area and urban population per city and municipality; households and age per province), poverty "
         "incidence 2018-2023, gross domestic product per province 2018-2025, the value of farm and fishery output, "
