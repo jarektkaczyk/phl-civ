@@ -752,7 +752,9 @@ async function main() {
       const lens = p.lens ? lensById.get(p.lens) || null : null;
       if (lens !== state.lens || state.band) setLens(lens);
       if (lens) dock.remember(lens.id);
-      const city = p.city ? cities.find((c) => c.id === p.city) : null;
+      // Links made before Metro Manila became one city name one of its 16 cities (PH13...): open the capital.
+      const cityId = /^PH13\d{5}$/.test(p.city || "") && !cityById.has(p.city) ? "metro-manila" : p.city;
+      const city = cityId ? cities.find((c) => c.id === cityId) : null;
       const sIdx = p.state ? stateFromHash(p.state) : -1;
       stateHashRef = sIdx >= 0 ? { idx: sIdx, raw: p.state } : null;
       if (city) {
@@ -793,10 +795,12 @@ async function main() {
   if (searchIc) searchIc.innerHTML = icon("search", "\u{1f50d}", { size: 14 });
   document.querySelector(".search-kbd")?.setAttribute("title", t("Press / or Ctrl K to search"));
 
+  const unitPeople = Object.assign({}, ...cities.map((c) => c.unit_people || {}));
   const search = initSearch({
     cities,
     states: w.raw.states.map((s, i) => ({ name: states?.[i]?.name || s.name, abbr: s.abbr, type: s.type, population: states?.[i]?.population })),
-    lgus: (w.raw.counties || []).map((g, k) => ({ k, name: g.name, geoid: g.geoid, province: w.raw.states.find((s) => s.fips === g.province)?.name || "" })),
+    // The units of the capital (cities.json `unit_people`) rank by their people in the results.
+    lgus: (w.raw.counties || []).map((g, k) => ({ k, name: g.name, geoid: g.geoid, population: unitPeople[g.geoid] ?? 0, province: w.raw.states.find((s) => s.fips === g.province)?.name || "" })),
     onPick(r) {
       if (r.kind === "city") selectCity(r.city, { fly: true });
       else if (r.kind === "lgu") selectLgu(r.k);
@@ -904,7 +908,7 @@ async function main() {
     renderMap: renderShareMap,
     lens: state.lens,
     formatValue: (lens, t) => formatLensValue(lens, lensValueAt(lens, t)),
-    selection: state.selectedCity ? { kind: "city", name: state.selectedCity.name }
+    selection: state.selectedCity ? { kind: state.selectedCity.kind === "capital" ? "capital" : "city", name: state.selectedCity.name }
       : state.selectedState != null ? { kind: "state", name: stateName(state.selectedState) } : null,
   });
   // Fold the letter d with a stroke first: NFD does not decompose it, so "Da Nang" would lose its first letter.

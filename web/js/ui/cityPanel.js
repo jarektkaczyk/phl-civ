@@ -24,7 +24,7 @@ export function openCityPanel(city, ctx) {
     .join("");
 
   // The town's whole city or municipality (counties.json, once loaded): change since 2020, area, density, urban share.
-  const lgu = ctx.lgu?.(city.id) || null;
+  const lgu = city.scope === "city" ? city : ctx.lgu?.(city.id) || null; // the capital carries its own sums
   const growth = growthSpan(Number.isFinite(lgu?.growth) ? { growth: lgu.growth, growth_years: [2020, 2024] } : city, n);
   const rows = lgu ? [
     lgu.area_km2 != null ? statRow("terrain", "\u{1f5fa}\ufe0f", t("Land area"), lgu.area_km2, null, (x) => `${num(x, x < 100 ? 1 : 0)} km\u00b2`, null) : "",

@@ -24,6 +24,14 @@ export function initPedia(data) {
   };
   let restoreFocus = null;
 
+  // How the capital's population is formed: cities.json `units`, the cities and municipalities that make one city.
+  const capitalNote = () => {
+    const cap = data.w ? [...data.w.cityByCell.values()].find((c) => c.scope === "city" && Array.isArray(c.units)) : null;
+    if (!cap) return "";
+    return `<p>${esc(t("{name} is drawn as one city: its {n} cities and municipalities make one built-up area. Its banner shows their 2024 census populations added together ({people}), the figure of the National Capital Region.",
+      { name: cap.name, n: cap.units.length, people: int(cap.population) }))}</p>`;
+  };
+
   const h2 = (ic, fb, text) => `<h2>${icon(ic, fb, { size: 24 })}<span>${esc(text)}</span></h2>`;
 
   // A translated text with HTML pieces: the text is escaped, then each {name} of `html` is replaced by its markup.
@@ -62,6 +70,7 @@ export function initPedia(data) {
       <p>${th(t("{ranks} (\"#3 of 85\") compare the provinces; 1 is the largest."), { ranks: `<b>${esc(t("Ranks"))}</b>` })}</p>
       <h4>${esc(t("Towns"))}</h4>
       <p>${esc(t("The map shows every city, every provincial capital and every municipality of 100,000 people or more. A town's population is that of its whole city or municipality in the 2024 Census of Population, countryside included."))}</p>
+      ${capitalNote()}
       ${data.states ? "" : `<p class="muted">${esc(t("This data build has no province statistics."))}</p>`}`,
     Terrain: () => {
       const tb = data.w?.tables || resolveTables(data.world.tables);

@@ -53,15 +53,24 @@ export const cityIsDot = (city, Rpx) =>
 const SPILL_MIN_POP = 2.5e5;
 const SPILL_PER_HEX = 2.5e5; // residents per spilled hex
 const spills = new WeakMap(); // world -> Map(cell -> pseudo-city)
-/** Hexes around a big city drawn as smaller city tiles: one per SPILL_PER_HEX residents (at most 50), grown outward
- *  from the city's hex through the most built-up neighbouring land (WorldCover built-up share), so a metropolis
- *  reads as a city over many hexes. */
+/** Hexes around a big city drawn as smaller city tiles: the city's own `spill` list when it has one (Metro Manila),
+ *  else one per SPILL_PER_HEX residents (at most 50), grown outward from the city's hex through the most built-up
+ *  neighbouring land (WorldCover built-up share), so a metropolis reads as a city over many hexes. */
 export function metroSpill(w) {
   let out = spills.get(w);
   if (out) return out;
   out = new Map();
   const { grid } = w, dev = w.pct?.developed;
   for (const [cell, city] of w.cityByCell) {
+    if (Array.isArray(city.spill)) {
+      // cities.json `spill`: the city's other built-up hexes ([cell, people]) from WorldCover and WorldPop.
+      for (const [j, people] of city.spill) {
+        if (!(j >= 0 && j < grid.size) || w.water[j] || w.cityByCell.has(j) || out.has(j)) continue;
+        out.set(j, { id: `spill-${j}`, name: city.name, capital: false, of: city,
+          population: Math.max(6e4, Math.min(1.2e6, people)) });
+      }
+      continue;
+    }
     if (!(city.population >= SPILL_MIN_POP)) continue;
     const n = Math.min(50, Math.round(city.population / SPILL_PER_HEX));
     const taken = new Set([cell]);
@@ -399,7 +408,7 @@ class Painter {
 // cities.json `province`. Nothing here depends on a data value: only on the town's name and province.
 const fold = (v) => String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 // Metro Manila (province PH13) is a tower city: a skyline in the business districts, a few towers everywhere else.
-const MM_SKYLINE = new Set(["city of makati", "city of taguig", "city of pasig", "city of mandaluyong", "city of manila",
+const MM_SKYLINE = new Set(["metro manila", "city of makati", "city of taguig", "city of pasig", "city of mandaluyong", "city of manila",
   "pasay city", "quezon city", "city of san juan"]);
 // A few towers in the next two metros; other cities are mid-rise.
 const TOWER_CITIES = new Set(["city of cebu", "city of davao"]);

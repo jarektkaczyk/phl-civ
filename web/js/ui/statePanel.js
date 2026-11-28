@@ -6,7 +6,7 @@ import { yieldGrid, amenities, industries, gdpRow, popLine, growthSpan, showPane
 
 // The provincial capital (cities.json `centre`, or Manila for Metro Manila).
 function capitalName(fips, cities) {
-  const c = (cities || []).find((x) => x.province === fips && (x.centre || x.capital));
+  const c = (cities || []).find((x) => x.province === fips && (x.centre || x.capital) && x.scope !== "city");
   return c ? c.name : "";
 }
 

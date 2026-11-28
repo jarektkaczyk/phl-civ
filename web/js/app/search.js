@@ -38,7 +38,7 @@ export function initSearch(opts) {
   const townIds = new Set((opts.cities || []).map((c) => c.id));
   for (const g of opts.lgus || []) {
     if (townIds.has(g.geoid)) continue;
-    entries.push({ kind: "lgu", k: g.k, name: g.name, n: norm(g.name), full: norm(`${g.name} ${g.province}`), pop: 0,
+    entries.push({ kind: "lgu", k: g.k, name: g.name, n: norm(g.name), full: norm(`${g.name} ${g.province}`), pop: g.population || 0,
       sub: g.province, label: g.name });
   }
 

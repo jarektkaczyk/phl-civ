@@ -60,7 +60,7 @@ function spaced(ctx, px) {
 /**
  * Compose the share image.
  * info: {renderMap(canvas, w, h) -> bool, lens (lens object or null), formatValue(lens, t) -> string,
- *        selection: {kind, name, sub} | null}
+ *        selection: {kind ("city", "capital" or "state"), name, sub} | null}
  */
 export function composeImage(info, { height = IMG_H } = {}) {
   const imgH = Math.max(CAPTION_H + 100, Math.round(height)); // a shorter frame serves 1.91:1 social cards
@@ -150,7 +150,7 @@ export function composeImage(info, { height = IMG_H } = {}) {
   if (sel?.name) {
     ctx.font = `italic 15px ${SERIF}`;
     ctx.fillStyle = "#b9ab88";
-    ctx.fillText(sel.kind === "state" ? t("Province") : t("Town"), rx, cy - 30);
+    ctx.fillText(sel.kind === "state" ? t("Province") : sel.kind === "capital" ? t("Capital") : t("Town"), rx, cy - 30);
     ctx.font = `bold 24px ${SERIF}`;
     ctx.fillStyle = "#f3e6c4";
     ctx.fillText(fit(ctx, sel.name, 460), rx, cy - 6);

@@ -852,6 +852,7 @@
 "{name} categories: click one to show only it": "Mga kategorya ng {name}: i-click ang isa para ito lang ang makita",
 "{name} lens": "Lente ng {name}",
 "{name} selected": "Napili ang {name}",
+"{name} is drawn as one city: its {n} cities and municipalities make one built-up area. Its banner shows their 2024 census populations added together ({people}), the figure of the National Capital Region.": "Iginuguhit ang {name} bilang isang lungsod: ang {n} lungsod at bayan nito ay bumubuo ng isang built-up na lugar. Ipinapakita ng bandila nito ang pinagsamang populasyon ng mga ito sa senso 2024 ({people}), ang bilang ng National Capital Region.",
 "{name} selected.": "Napili ang {name}.",
 "{name}: {description} Click for the report.": "{name}: {description} I-click para sa ulat.",
 "{name}: {value}. Open the report": "{name}: {value}. Buksan ang ulat",

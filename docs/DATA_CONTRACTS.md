@@ -76,9 +76,18 @@ outline.
 ```
 
 `id` is the COD-AB code of the city or municipality. `centre` marks a provincial capital; `capital` marks the national
-capital (City of Manila). `population_basis` is "city" or "municipality". `hex_province` (the code of another
+capital (Metro Manila, see below). `population_basis` is "city" or "municipality". `hex_province` (the code of another
 province) is present only when the town's hex belongs to a different province than the town. `cell` is a land cell of
 the Philippines, unique per town.
+
+The capital only: one banner, `id` "metro-manila", for the National Capital Region. Its 16 cities and Pateros (17
+units) have no banner of their own and stay in world.json `counties` and counties.json (lenses, hover, search).
+Extra keys: `scope` ("city"), `units` (their COD-AB codes), `unit_people` ({code: 2024 people}), `pop_series`,
+`growth`, `growth_years`, `area_km2`, `density`, `urban` (sums of the 17 units) and `spill` (`[[cell, people]]`: the
+other built-up hexes of the region, joined to the banner hex; people is WorldPop 2025). `population` is the sum of the
+17 units and equals the PSA 2024 total of the National Capital Region (14,001,751). The banner stands at the middle of
+the built-up hexes. render/art/city.js `metroSpill` draws the spill hexes as city tiles; sites (the airport, ports)
+stay on their own spill hex.
 
 ## states.json
 
